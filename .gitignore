@@ -13,6 +13,9 @@ dist
 dist-ssr
 *.local
 
+# Local AI agent state
+/memory/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
