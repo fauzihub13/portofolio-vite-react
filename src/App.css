@@ -60,7 +60,7 @@
     linear-gradient(to right, rgba(229, 231, 235, 0.72) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(229, 231, 235, 0.72) 1px, transparent 1px);
   background-size: 32px 32px;
-  background-position: top center;
+  background-position: 0 0;
 }
 
 /* Finer 8px pixel drafting sub-grid for technical diagrams and frames */

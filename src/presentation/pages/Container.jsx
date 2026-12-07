@@ -1,10 +1,14 @@
+import InteractiveGridCanvas from "../components/InteractiveGridCanvas";
 import { PixelCornerMark } from "../components/PixelIcons";
 
 export default function Container({ children, activeRoute }) {
   return (
-    <div className="canvas-semi-grid min-h-screen text-on-surface">
+    <div className="canvas-semi-grid relative min-h-screen text-on-surface">
+      {/* Tactile Cursor-Reactive 32px Grid Layer */}
+      <InteractiveGridCanvas />
+
       {/* Subtle Top Technical Drafting Bar */}
-      <header className="border-b border-neutral bg-surface/90">
+      <header className="relative z-10 border-b border-neutral bg-surface/85">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 h-11 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <PixelCornerMark className="w-2.5 h-2.5 text-primary shrink-0" />
@@ -29,7 +33,7 @@ export default function Container({ children, activeRoute }) {
       </header>
 
       {/* Main Two-Column Editorial Workspace */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-start gap-8 lg:gap-10">
           {children}
         </div>
