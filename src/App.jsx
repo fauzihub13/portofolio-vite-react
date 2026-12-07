@@ -1,32 +1,42 @@
 import { motion } from "motion/react";
-import { StrictMode } from "react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "./App.css";
 import NavBar from "./presentation/components/NavBar";
-import Sidebar from "./presentation/components/Sidebar";
+import Stamp from "./presentation/components/Stamp";
 import Container from "./presentation/pages/Container";
 
-const variants = {
-  initial: { opacity: 0, y: 20 },
+const pageVariants = {
+  initial: { opacity: 0, y: 12 },
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: "easeInOut" },
+    transition: { duration: 0.28, ease: "easeOut" },
   },
 };
 
 function App({ children }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname]);
+
   return (
-    <StrictMode>
-      <Container>
-        <Sidebar />
-        <div className="flex flex-col lg:w-3/4 gap-4 ">
-          <NavBar />
-          <motion.div initial="initial" animate="animate" variants={variants}>
-            {children}
-          </motion.div>
-        </div>
-      </Container>
-    </StrictMode>
+    <Container>
+      <NavBar />
+      <main className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 md:py-16">
+        <motion.div
+          key={location.pathname}
+          initial="initial"
+          animate="animate"
+          variants={pageVariants}
+        >
+          {children}
+        </motion.div>
+      </main>
+      <Stamp />
+    </Container>
   );
 }
 

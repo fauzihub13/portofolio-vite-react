@@ -1,7 +1,1 @@
-
-@import "tailwindcss";
-@plugin "daisyui";
-
-@theme {
-    --font-poppins: Poppins, sans-serif;
-}
+/* Base design tokens and primitives live in src/index.css */

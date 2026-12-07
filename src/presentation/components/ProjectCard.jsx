@@ -1,80 +1,65 @@
+import InteractiveCard from "./InteractiveCard";
 import TechIcon from "./TechIcon";
 
-export default function ProjectCard({ project }) {
-  const paragraphs = project.description
-    .split("\n")
-    .filter((paragraph) => paragraph.trim() !== "");
-
-  function handleClick() {
-    document.getElementById(project.slug).showModal();
-  }
+export default function ProjectCard({ project, index = 0, onSelect }) {
+  const indexCode = String(index + 1).padStart(2, "0");
 
   return (
-    <>
-      <div
-        className="group card bg-base-100 shadow-sm cursor-pointer hover:bg-base-200"
-        onClick={handleClick}
+    <InteractiveCard className="overflow-hidden" tiltStrength={2.4}>
+      <button
+        type="button"
+        onClick={() => onSelect?.(project)}
+        aria-label={`View details for ${project.title}`}
+        className="w-full h-full flex flex-col text-left cursor-pointer"
       >
-        <figure className="h-60 lg:h-60 overflow-hidden">
+        <figure className="relative aspect-[16/10] w-full overflow-hidden bg-[#1c1c1c] border-b border-white/12">
           <img
-            src={`images/projects/${project.thumbnail}`}
-            alt="Shoes"
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            src={`/images/projects/${project.thumbnail}`}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
           />
+          <span className="absolute top-3 left-3 px-2 py-0.5 rounded-[4px] bg-[#0c0a09]/90 border border-white/15 type-code-sm text-[#f6f6f6]">
+            {indexCode}
+          </span>
         </figure>
-        <div className="card-body">
-          <h2 className="text-zinc-400">{project.category}</h2>
-          <h2 className="card-title">{project.title}</h2>
-          <p className="text-zinc-400 mb-2 line-clamp-2">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.icons.map((icon, index) => (
-              <TechIcon key={index} path={icon.path} label={icon.label} />
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <dialog id={project.slug} className="modal">
-        <div
-          className="modal-box p-6 w-11/12 max-w-2xl"
-          style={{
-            maxHeight: "calc(100vh - 4rem)",
-            overflowY: "auto",
-            WebkitOverflowScrolling: "touch",
-            WebkitScrollbar: { display: "none" },
-            msOverflowStyle: "none",
-            scrollbarWidth: "none",
-          }}
-        >
-          <figure className="w-full overflow-hidden mb-4">
-            <img
-              src={`images/projects/${project.thumbnail}`}
-              alt="Shoes"
-              className="w-full h-full object-cover rounded-2xl"
-            />
-          </figure>
-          <h2 className="text-zinc-400 my-2">{project.category}</h2>
-
-          <h3 className="font-bold text-lg ">{project.title}</h3>
-
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className=" py-2 text-justify text-zinc-400 mb-2">
-              {paragraph}
+        <div className="p-5 flex-1 flex flex-col justify-between gap-5 w-full">
+          <div className="flex flex-col gap-2">
+            <span className="type-code-sm uppercase text-[#f65c4f]">
+              {project.category}
+            </span>
+            <h2 className="type-headline-sm">
+              <span className="ops-wipe-label">{project.title}</span>
+            </h2>
+            <p className="type-body-sm text-[#9ca3af] line-clamp-2">
+              {project.description}
             </p>
-          ))}
+          </div>
 
-          <div className="flex flex-wrap gap-2 my-4 ">
-            {project.icons.map((icon, index) => (
-              <TechIcon key={index} path={icon.path} label={icon.label} />
-            ))}
+          <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {project.icons.map((icon) => (
+                <TechIcon
+                  key={icon.label}
+                  path={icon.path}
+                  label={icon.label}
+                  iconSize={18}
+                />
+              ))}
+            </div>
+            <span className="type-label-md shrink-0 inline-flex items-center gap-1.5">
+              <span className="ops-wipe-label">Inspect</span>
+              <span
+                aria-hidden="true"
+                className="text-[#9ca3af] group-hover:text-[#f65c4f] group-hover:translate-x-0.5 transition-all"
+              >
+                -&gt;
+              </span>
+            </span>
           </div>
         </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
-      </dialog>
-    </>
+      </button>
+    </InteractiveCard>
   );
 }

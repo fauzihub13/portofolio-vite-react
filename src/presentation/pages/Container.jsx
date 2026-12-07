@@ -1,7 +1,7 @@
 export default function Container({ children }) {
   return (
-    <div className="mx-auto max-w-7xl py-12 px-6 lg:px-12 bg-red font-poppins">
-      <div className="flex flex-col lg:flex-row gap-5 mx-auto">{children}</div>
+    <div className="inngest-grain min-h-screen flex flex-col text-[#f6f6f6]">
+      <div className="relative z-10 flex flex-col flex-1">{children}</div>
     </div>
   );
 }
