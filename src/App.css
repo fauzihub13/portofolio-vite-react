@@ -1,7 +1,1 @@
-
-@import "tailwindcss";
-@plugin "daisyui";
-
-@theme {
-    --font-poppins: Poppins, sans-serif;
-}
+/* Global styles and OpenScale design tokens are defined in src/index.css */

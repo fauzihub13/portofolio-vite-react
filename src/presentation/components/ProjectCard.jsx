@@ -1,80 +1,80 @@
+import { motion as Motion } from "motion/react";
 import TechIcon from "./TechIcon";
 
-export default function ProjectCard({ project }) {
-  const paragraphs = project.description
-    .split("\n")
-    .filter((paragraph) => paragraph.trim() !== "");
-
-  function handleClick() {
-    document.getElementById(project.slug).showModal();
-  }
+export default function ProjectCard({
+  project,
+  index = 0,
+  featured = false,
+  spanClass = "md:col-span-6",
+  onSelect,
+}) {
+  const layerNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <>
-      <div
-        className="group card bg-base-100 shadow-sm cursor-pointer hover:bg-base-200"
-        onClick={handleClick}
+    <Motion.article
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{
+        duration: 0.22,
+        delay: Math.min(index * 0.03, 0.14),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={spanClass}
+    >
+      <button
+        type="button"
+        onClick={onSelect}
+        className="group os-card w-full h-full text-left overflow-hidden cursor-pointer transition-colors hover:border-[#34e3a0]/70 hover:bg-[#161616] flex flex-col"
       >
-        <figure className="h-60 lg:h-60 overflow-hidden">
+        <figure className="relative overflow-hidden bg-[#161616] border-b border-[#262b33] h-52 sm:h-56 w-full shrink-0">
           <img
-            src={`images/projects/${project.thumbnail}`}
-            alt="Shoes"
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            src={`/images/projects/${project.thumbnail}`}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
+          <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#121212]/90 border border-[#374151] type-label-sm text-[#ededed]">
+            {layerNumber} / {project.slug}
+          </span>
         </figure>
-        <div className="card-body">
-          <h2 className="text-zinc-400">{project.category}</h2>
-          <h2 className="card-title">{project.title}</h2>
-          <p className="text-zinc-400 mb-2 line-clamp-2">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.icons.map((icon, index) => (
-              <TechIcon key={index} path={icon.path} label={icon.label} />
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <dialog id={project.slug} className="modal">
-        <div
-          className="modal-box p-6 w-11/12 max-w-2xl"
-          style={{
-            maxHeight: "calc(100vh - 4rem)",
-            overflowY: "auto",
-            WebkitOverflowScrolling: "touch",
-            WebkitScrollbar: { display: "none" },
-            msOverflowStyle: "none",
-            scrollbarWidth: "none",
-          }}
-        >
-          <figure className="w-full overflow-hidden mb-4">
-            <img
-              src={`images/projects/${project.thumbnail}`}
-              alt="Shoes"
-              className="w-full h-full object-cover rounded-2xl"
-            />
-          </figure>
-          <h2 className="text-zinc-400 my-2">{project.category}</h2>
+        <div className="p-5 flex flex-col justify-between gap-4 flex-1">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="type-overline text-[#8a8a8a]">
+                {project.category}
+              </span>
+              {featured && <span className="os-badge">FEATURED</span>}
+            </div>
 
-          <h3 className="font-bold text-lg ">{project.title}</h3>
+            <h2 className="type-headline-md text-[#ededed] group-hover:text-[#34e3a0] transition-colors">
+              {project.title}
+            </h2>
 
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className=" py-2 text-justify text-zinc-400 mb-2">
-              {paragraph}
+            <p className="type-body-md text-[#a3a3a3] line-clamp-2">
+              {project.description}
             </p>
-          ))}
+          </div>
 
-          <div className="flex flex-wrap gap-2 my-4 ">
-            {project.icons.map((icon, index) => (
-              <TechIcon key={index} path={icon.path} label={icon.label} />
-            ))}
+          <div className="pt-3 border-t border-[#262b33] flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {project.icons.map((icon) => (
+                <TechIcon
+                  key={icon.label}
+                  path={icon.path}
+                  label={icon.label}
+                  iconSize={22}
+                />
+              ))}
+            </div>
+
+            <span className="type-label-sm text-[#8a8a8a] group-hover:text-[#ededed] shrink-0 transition-colors">
+              INSPECT
+            </span>
           </div>
         </div>
-        <form method="dialog" className="modal-backdrop">
-          <button>close</button>
-        </form>
-      </dialog>
-    </>
+      </button>
+    </Motion.article>
   );
 }

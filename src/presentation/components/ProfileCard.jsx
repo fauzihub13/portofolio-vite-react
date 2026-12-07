@@ -1,28 +1,27 @@
 export default function ProfileCard() {
-  const imageSize = 120;
-
   return (
-    <div className="border border-neutral-100 rounded-lg p-4">
-      <div className="flex justify-center">
+    <div className="flex flex-row sm:flex-row lg:flex-col items-center lg:items-start gap-4">
+      <div className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 lg:w-full lg:h-auto lg:aspect-square max-w-[240px] border border-[#374151] rounded-[4px] overflow-hidden bg-[#121212]">
         <img
           src="/images/profile.JPG"
-          loading="lazy"
-          className="rounded-full"
-          height={imageSize}
-          width={imageSize}
-          alt="Profile"
+          alt="Fauzi Adi Saputra"
+          className="w-full h-full object-cover"
+          loading="eager"
         />
       </div>
 
-      <p className="font-medium text-lg mt-4 mb-1 text-center">
-        Fauzi Adi Saputra
-      </p>
-      <p className="text-sm text-center mb-3">
-        Certified Mobile Apps Developer | Flutter Enthusiast
-      </p>
-      <p className="text-xs text-stone-400 text-center">
-        Bogor, West Java
-      </p>
+      <div className="min-w-0 flex-1 lg:w-full">
+        <h2 className="font-display text-[22px] font-light leading-[26px] text-[#ededed]">
+          Fauzi Adi Saputra
+        </h2>
+        <p className="type-body-sm text-[#8a8a8a] mt-1.5">
+          Certified Mobile Apps Developer | Flutter Enthusiast
+        </p>
+        <div className="mt-3 pt-3 border-t border-[#262b33] flex items-center gap-2">
+          <span className="type-label-sm text-[#8a8a8a]">LOC</span>
+          <span className="type-body-sm text-[#ededed]">Bogor, West Java</span>
+        </div>
+      </div>
     </div>
   );
 }

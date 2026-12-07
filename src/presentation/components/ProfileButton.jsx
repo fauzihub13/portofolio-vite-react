@@ -1,23 +1,32 @@
-export default function ProfileButton({ imagePath = "", goTo = "" }) {
-  const iconSize = 20;
-
-  function handleOnClick() {
-    window.location.href = goTo;
-  }
-
+export default function ProfileButton({
+  imagePath = "",
+  goTo = "",
+  label = "",
+  invertOnDark = false,
+  isExternal = true,
+}) {
   return (
-    <div
-      className="border border-neutral-100 rounded-lg p-3 w-full cursor-pointer hover:bg-neutral-100"
-      onClick={handleOnClick}
+    <a
+      href={goTo}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      aria-label={label}
+      title={label}
+      className="group flex flex-col items-center justify-center gap-1.5 min-h-[48px] px-2 py-2.5 bg-[#121212] border border-[#374151] rounded-none hover:border-[#ededed] hover:bg-[#202020] transition-colors"
     >
       <img
         src={imagePath}
-        className="mx-auto"
+        alt=""
+        aria-hidden="true"
+        className={[
+          "w-4 h-4 object-contain transition-transform duration-150 group-hover:scale-105",
+          invertOnDark ? "invert opacity-90" : "",
+        ].join(" ")}
         loading="lazy"
-        alt="Profile"
-        height={iconSize}
-        width={iconSize}
       />
-    </div>
+      <span className="type-label-sm text-[#8a8a8a] group-hover:text-[#ededed] text-[10px] tracking-[0.06em]">
+        {label}
+      </span>
+    </a>
   );
 }

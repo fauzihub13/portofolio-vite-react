@@ -1,26 +1,37 @@
+import { motion as Motion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 
-export default function NavBarItem({ icon, url = "" }) {
+export default function NavBarItem({ layerCode = "", label = "", url = "/" }) {
   const location = useLocation();
   const isActive = location.pathname === url;
-  const baseClasses =
-    "border border-neutral-100 rounded-lg p-3 w-full hover:bg-blue-100 cursor-pointer ";
-  const activeClasses = "bg-blue-100 border-blue-500"; 
-
-  const combinedClasses = isActive
-    ? `${baseClasses}${activeClasses}`
-    : baseClasses;
 
   return (
-    <Link to={url} className={combinedClasses}>
-      <img
-        src={`icons/navbar/${icon}`}
-        className="mx-auto fill-blue-500"
-        loading="lazy"
-        alt={url}
-        height="34"
-        width="34"
-      />
+    <Link
+      to={url}
+      aria-current={isActive ? "page" : undefined}
+      className={[
+        "relative inline-flex items-center gap-1.5 min-h-[44px] px-2.5 sm:px-3 py-2 type-label-md transition-colors",
+        isActive ? "text-[#ededed]" : "text-[#8a8a8a] hover:text-[#ededed]",
+      ].join(" ")}
+    >
+      <span
+        className={[
+          "hidden md:inline type-label-sm transition-colors",
+          isActive ? "text-[#34e3a0]" : "text-[#8a8a8a]/70",
+        ].join(" ")}
+      >
+        {layerCode}
+      </span>
+      <span>{label}</span>
+
+      {isActive && (
+        <Motion.span
+          layoutId="runtime-nav-indicator"
+          transition={{ type: "spring", stiffness: 380, damping: 34 }}
+          className="absolute left-2 right-2 bottom-1 h-[2px] bg-[#34e3a0]"
+          aria-hidden="true"
+        />
+      )}
     </Link>
   );
 }
