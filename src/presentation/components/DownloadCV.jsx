@@ -1,16 +1,17 @@
+import { PixelDownloadIcon } from "./PixelIcons";
+
 export default function DownloadCV() {
   const cvUrl = "/cv/CV_Fauzi_Adi_Saputra_Mobile.pdf";
 
-  function handleClick() {
-    console.log(cvUrl);
-    window.open(cvUrl, "_blank", "noopener,noreferrer");
-  }
   return (
-    <button
-      className="btn border-base-100 bg-base-200 font-medium"
-      onClick={handleClick}
+    <a
+      href={cvUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn-editorial-primary w-full no-underline"
     >
-      Curriculum Vitae
-    </button>
+      <PixelDownloadIcon className="w-4 h-4 shrink-0" />
+      <span>Curriculum Vitae</span>
+    </a>
   );
 }

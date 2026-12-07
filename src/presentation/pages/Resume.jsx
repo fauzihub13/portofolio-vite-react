@@ -1,12 +1,7 @@
-import App from "../../App";
 import ResumeContent from "../components/ResumeContent";
 
 function Resume() {
-  return (
-    <App>
-      <ResumeContent />
-    </App>
-  );
+  return <ResumeContent />;
 }
 
 export default Resume;

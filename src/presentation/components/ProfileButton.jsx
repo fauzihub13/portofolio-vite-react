@@ -1,23 +1,29 @@
-export default function ProfileButton({ imagePath = "", goTo = "" }) {
-  const iconSize = 20;
-
-  function handleOnClick() {
-    window.location.href = goTo;
-  }
+export default function ProfileButton({
+  imagePath = "",
+  label = "Link",
+  goTo = "",
+  external = false,
+}) {
+  const iconSize = 18;
 
   return (
-    <div
-      className="border border-neutral-100 rounded-lg p-3 w-full cursor-pointer hover:bg-neutral-100"
-      onClick={handleOnClick}
+    <a
+      href={goTo}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={label}
+      className="sheet-card-interactive flex flex-col items-center justify-center gap-1.5 min-h-[56px] px-2 py-2.5 text-secondary no-underline"
     >
       <img
         src={imagePath}
-        className="mx-auto"
         loading="lazy"
-        alt="Profile"
+        alt=""
+        aria-hidden="true"
         height={iconSize}
         width={iconSize}
+        className="w-[18px] h-[18px] object-contain"
       />
-    </div>
+      <span className="caption-mono text-[10px] text-ink-muted">{label}</span>
+    </a>
   );
 }
