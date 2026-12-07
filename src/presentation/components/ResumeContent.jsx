@@ -1,98 +1,169 @@
-import ResumeCard from "./ResumeCard";
+import { Link } from "react-router-dom";
+import { education, experience, skillGroups } from "../../data/resume";
+import { contactLinks, cv, profile } from "../../data/projects";
+import Button from "./ui/Button";
+import SectionHeading from "./ui/SectionHeading";
+import TechTag from "./ui/TechTag";
 
 export default function ResumeContent() {
-  const educations = [
-    {
-      logo: "IPB.png",
-      company: "IPB University",
-      role: "Software Engineering Technology ",
-      period: "2022 - 2026",
-      details: [],
-    },
-  ];
-
-  const experiences = [
-    {
-      logo: "experiences/telkomsat.png",
-      company: "PT Telkom Satelit Indonesia",
-      role: "Mobile Developer Internship",
-      period: "Jul 2025 - Dec 2025",
-      details: [
-        "Developing new modules for the Flutter application using Riverpod and Clean Architecture",
-        "Building satellite internet service activation features with optimal user flow",
-        "Implementing device monitoring features to display the status and performance of satellite devices",
-        "Integrating billing features to display user bills and payment history",
-        "Building satellite internet quota top-up features through REST API integration",
-      ],
-    },
-    {
-      logo: "experiences/kbi.png",
-      company: "PT Kita Bantu Indonesia",
-      role: "Mobile Developer Internship",
-      period: "Feb 2025 - Jun 2025",
-      details: [
-        "Implementing UI designs into Flutter components based on Figma mockups",
-        "Converting design assets into modular and reusable widgets for job search portal pages",
-        "Collaborating with the design and backend teams to ensure user flow suitability and component consistency",
-        "Debugging and refining the display to ensure responsive UI performance across various devices",
-      ],
-    },
-    {
-      logo: "experiences/hugo_studio.png",
-      company: "Hugo Studio",
-      role: "Mobile Developer Internship",
-      period: "Feb 2025 - May 2025",
-      details: [
-        "Developed Lumbung Data Mobile application using Flutter to digitalize village letter services",
-        "Implemented GetX for state management to ensure responsive user flows",
-        "Integrated REST API to streamline the process of letter submission and tracking",
-        "Designed a status-tracking feature to enhance service transparency",
-        "Completed the project from design slicing to final build within 1.5 months and delivered on time",
-      ],
-    },
-    {
-      logo: "experiences/elite_home.png",
-      company: "Elite Home Creations",
-      role: "Web Developer Internship",
-      period: "July 2024 - Sep 2024",
-      details: [
-        "Build a hotel company profile website with Laravel, featuring dynamic room pages, details of each room, and article pages",
-        "Build an admin dashboard with Laravel Filament for flexible and dynamic content management",
-        "Create APIs to display room and article data to support effective data integration",
-        "Implemented Laravel with MVC approach to create a modular and user-friendly system",
-      ],
-    },
-    {
-      logo: "experiences/moku.png",
-      company: "PT Moku Ferment House",
-      role: "Web Developer Internship",
-      period: "Mar 2024 - Jun 2024",
-      details: [
-        "Design intuitive UI/UX with a focus on ease of navigation and user experience",
-        "Developed custom elements in WordPress using Elementor, and added HTML, CSS, and JavaScript code for custom pages",
-        "Created a kombucha calculator for automatic calculation of ingredients based on milliliter amount input",
-        "Built a responsive website with call-to-actions designed to drive user conversions",
-      ],
-    },
-  ];
-
   return (
-    <div className="border border-neutral-100 rounded-2xl p-4">
-      <h1 className="text-2xl font-semibold mb-2">EDUCATION 🎓</h1>
-      {educations.map((education, index) => (
-        <ResumeCard experience={education} index={index} key={index} />
-      ))}
+    <div
+      className="portfolio-container"
+      style={{ paddingBlock: "var(--section-space)" }}
+    >
+      <header className="flex max-w-[60ch] flex-col gap-4 pb-10">
+        <p className="type-label m-0 text-accent">Résumé</p>
+        <h1 className="type-page-title m-0 text-text">{profile.name}</h1>
+        <p className="type-intro m-0 text-text-muted">
+          Flutter and mobile app developer. Based in {profile.location}.
+        </p>
+        <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+          {contactLinks.map((link) => {
+            const external = /^https?:/.test(link.href);
+            return (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className="type-nav inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-[var(--color-control-outline)] bg-surface px-3 text-text no-underline hover:bg-surface-raised"
+                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div>
+          <Button href={cv.href}>{cv.label}</Button>
+        </div>
+      </header>
 
-      {/* <div className="h-10"></div> */}
+      <section aria-labelledby="experience-title" className="pb-12">
+        <SectionHeading
+          kicker="Experience"
+          title="Work history"
+          id="experience-title"
+          className="mb-6"
+        />
+        <ol className="m-0 flex list-none flex-col gap-8 p-0">
+          {experience.map((item) => (
+            <TimelineRow key={`${item.organization}-${item.period}`} item={item} />
+          ))}
+        </ol>
+      </section>
 
-      <div className="h-10"></div>
-      <h1 className="text-2xl font-semibold mb-2">EXPERIENCE 💻</h1>
+      <section aria-labelledby="education-title" className="pb-12">
+        <SectionHeading
+          kicker="Education"
+          title="Education"
+          id="education-title"
+          className="mb-6"
+        />
+        <ol className="m-0 flex list-none flex-col gap-8 p-0">
+          {education.map((item) => (
+            <TimelineRow
+              key={item.institution}
+              item={{
+                logo: item.logo,
+                organization: item.institution,
+                role: item.role,
+                period: item.period,
+                details: [],
+              }}
+            />
+          ))}
+        </ol>
+      </section>
 
-      <div className="grid grid-cols-1 gap-4">
-        {experiences.map((experience, index) => (
-          <ResumeCard experience={experience} index={index} key={index} />
-        ))}
-      </div>
+      <section aria-labelledby="skills-title" className="pb-4">
+        <SectionHeading
+          kicker="Skills"
+          title="Toolkit"
+          id="skills-title"
+          className="mb-6"
+        />
+        <div className="portfolio-grid gap-[var(--grid-gap)]">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="col-span-full flex flex-col gap-3 rounded-[var(--radius-panel)] border border-border bg-surface p-4 min-[600px]:col-span-3 min-[768px]:col-span-4 min-[1024px]:col-span-3"
+            >
+              <h3 className="type-small-heading m-0 text-text">
+                {group.title}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <TechTag key={item} label={item} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="type-body-small mt-8 text-text-muted">
+        Back to{" "}
+        <Link
+          to="/project"
+          className="text-accent underline underline-offset-[3px]"
+        >
+          work
+        </Link>{" "}
+        or{" "}
+        <Link
+          to="/#contact"
+          className="text-accent underline underline-offset-[3px]"
+        >
+          contact
+        </Link>
+        .
+      </p>
     </div>
+  );
+}
+
+function TimelineRow({ item }) {
+  return (
+    <li className="relative flex flex-col gap-2 border-l border-border pl-6 min-[600px]:pl-8">
+      {/* 8px square marker on the 1px timeline line. */}
+      <span
+        className="absolute left-0 top-2 h-2 w-2 -translate-x-1/2 bg-accent"
+        aria-hidden="true"
+      />
+      <div className="flex flex-col gap-2 min-[600px]:flex-row min-[600px]:items-start min-[600px]:justify-between min-[600px]:gap-6">
+        <div className="flex items-center gap-3">
+          {item.logo ? (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-control)] bg-[#F1EEE4]">
+              <img
+                src={item.logo}
+                alt=""
+                width={32}
+                height={32}
+                loading="lazy"
+                className="h-full w-full object-contain"
+              />
+            </span>
+          ) : null}
+          <div className="flex flex-col">
+            <h3 className="type-small-heading m-0 text-text">
+              {item.organization}
+            </h3>
+            <p className="type-body-small m-0 text-text-muted">{item.role}</p>
+          </div>
+        </div>
+        <p className="type-data m-0 shrink-0 text-text-muted min-[600px]:pt-1">
+          {item.period}
+        </p>
+      </div>
+      {item.details?.length ? (
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
+          {item.details.map((detail) => (
+            <li key={detail} className="type-body-small text-text-muted">
+              {detail}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
   );
 }

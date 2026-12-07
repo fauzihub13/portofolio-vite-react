@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+/*
+ * Cinematic Workbench design tokens.
+ * Source of truth: design/02-cinematic-workbench.design.md.
+ * Tailwind v4 CSS-first config: --color-* tokens become utilities
+ * (bg-bg, text-accent, border-border, font-display, ...).
+ */
+@theme {
+  --color-bg: #10100f;
+  --color-surface: #1c1b19;
+  --color-surface-raised: #25231f;
+  --color-text: #f4f0e8;
+  --color-text-muted: #bab3a8;
+  --color-border: #6e665c;
+  --color-accent: #f3aa71;
+  --color-on-accent: #251408;
+  --color-focus: #ffbf8f;
+  --color-accent-hover: #ffc190;
+  --color-accent-pressed: #e99558;
+  --color-selected: #3a2c22;
+  --color-error: #ff9a9a;
+  --color-success: #a9d7a4;
+  --color-media: #131210;
+  --color-control-outline: #f3aa71;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-flat: 0px;
+  --radius-control: 2px;
+  --radius-panel: 4px;
+  --radius-media: 6px;
+
+  --spacing-content: 82.5rem;
+}
+
+:root {
+  color-scheme: dark;
+  --content-width: 82.5rem; /* 1320px */
+  --gutter: 1rem;
+  --grid-gap: 1rem;
+  --grid-cols: 4;
+  --section-space: 3.5rem;
+  --panel-pad: 1rem;
+  --header-height: 3.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --line: 1px;
+  --focus-ring: 2px;
+  --min-target: 2.75rem;
+  --time-fast: 120ms;
+  --time-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.65, 0.25, 1);
+
+  /* Type scale (mobile-first, 360px base). */
+  --display-size: 2.75rem;
+  --page-title-size: 2.25rem;
+  --section-title-size: 1.875rem;
+  --project-title-size: 1.5rem;
+  --intro-size: 1.125rem;
+  --body-size: 1rem;
+  --body-small-size: 0.875rem;
+}
+
+@media (min-width: 37.5em) {
+  :root {
+    --gutter: 1.5rem;
+    --grid-cols: 6;
+    --section-space: 4rem;
+    --panel-pad: 1.25rem;
+    --header-height: 4rem;
+    --body-small-size: 0.875rem;
+  }
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2rem;
+    --grid-gap: 1.25rem;
+    --grid-cols: 8;
+    --section-space: 4.5rem;
+    --panel-pad: 1.5rem;
+    --display-size: 3.625rem;
+    --page-title-size: 3rem;
+    --section-title-size: 2.25rem;
+    --project-title-size: 1.75rem;
+    --intro-size: 1.1875rem;
+    --body-size: 1.0625rem;
+    --body-small-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: 2.5rem;
+    --grid-gap: 1.5rem;
+    --grid-cols: 12;
+    --section-space: 5.5rem;
+    --header-height: 4.5rem;
+    --display-size: 4.75rem;
+    --page-title-size: 3.5rem;
+    --section-title-size: 2.625rem;
+    --project-title-size: 2rem;
+    --intro-size: 1.25rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --gutter: 3rem;
+    --section-space: 6rem;
+    --panel-pad: 2rem;
+    --display-size: 6.25rem;
+    --page-title-size: 4.5rem;
+    --section-title-size: 3rem;
+    --project-title-size: 2.25rem;
+    --intro-size: 1.3125rem;
+    --body-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-fast: 0ms;
+    --time-base: 0ms;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Skip link: visible on focus, layered above everything. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 30;
+  transform: translateY(-150%);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  font-weight: 650;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Anchored targets clear the sticky header. */
+:where([id]) {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+
+.portfolio-container {
+  width: min(var(--content-width), calc(100% - var(--gutter) - var(--gutter)));
+  margin-inline: auto;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Type helpers ------------------------------------------------------------ */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--display-size);
+  line-height: 0.95;
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.type-page-title {
+  font-family: var(--font-display);
+  font-size: var(--page-title-size);
+  line-height: 1.02;
+  font-weight: 730;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-section-title {
+  font-family: var(--font-display);
+  font-size: var(--section-title-size);
+  line-height: 1.08;
+  font-weight: 730;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-project-title {
+  font-family: var(--font-display);
+  font-size: var(--project-title-size);
+  line-height: 1.12;
+  font-weight: 730;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.type-small-heading {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.28;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 64em) {
+  .type-small-heading {
+    font-size: 1.25rem;
+  }
+}
+
+.type-intro {
+  font-family: var(--font-body);
+  font-size: var(--intro-size);
+  line-height: 1.48;
+  font-weight: 400;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+
+.type-body-small {
+  font-family: var(--font-body);
+  font-size: var(--body-small-size);
+  line-height: 1.55;
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+@media (min-width: 37.5em) {
+  .type-nav {
+    font-size: 0.9375rem;
+  }
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 37.5em) {
+  .type-label {
+    font-size: 0.8125rem;
+  }
+}
+
+.type-data {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48em) {
+  .type-data {
+    font-size: 0.875rem;
+  }
+}
+
+/* Motion budget: color/border/opacity only, no layout shift. */
+.motion-safe-transition {
+  transition:
+    background-color var(--time-fast) var(--ease-out),
+    border-color var(--time-fast) var(--ease-out),
+    color var(--time-fast) var(--ease-out),
+    opacity var(--time-base) var(--ease-out);
+}
+
+/* Media frames keep their box when an image fails to load. */
+.media-frame {
+  background: var(--color-media);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+}
+
+/* Build Inspection panel: opacity + small translation only (no height anim). */
+@keyframes inspect-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspect-panel {
+    animation: inspect-in var(--time-base) var(--ease-out);
+  }
+}
+
+/* Bespoke: project row hover underline lives under (hover: hover). */
+@media (hover: hover) {
+  .project-row a.project-row-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
