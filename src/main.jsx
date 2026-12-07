@@ -1,15 +1,26 @@
-import Home from "./presentation/pages/Home";
-import Project from "./presentation/pages/Project";
-import Resume from "./presentation/pages/Resume";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
+import Home from "./presentation/pages/Home";
+import Project from "./presentation/pages/Project";
+import ProjectDetail from "./presentation/pages/ProjectDetail";
+import Resume from "./presentation/pages/Resume";
+import NotFound from "./presentation/pages/NotFound";
+import SiteLayout from "./presentation/pages/SiteLayout";
 
 const router = createBrowserRouter([
-  { path: "/", element: <Home /> },
-  { path: "/resume", element: <Resume /> },
-  { path: "/project", element: <Project /> },
+  {
+    path: "/",
+    element: <SiteLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "project", element: <Project /> },
+      { path: "project/:slug", element: <ProjectDetail /> },
+      { path: "resume", element: <Resume /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
 ]);
 
 createRoot(document.getElementById("root")).render(

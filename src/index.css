@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Craft Grid — design tokens
+ * Source of truth: 06-craft-grid.design.md (§02 colors, §03 type,
+ * §04 layout, §05 base CSS).
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #fafaf9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #efefea;
+  --color-text: #101010;
+  --color-text-muted: #444442;
+  --color-border: #73736c;
+  --color-accent: #233cc3;
+  --color-on-accent: #ffffff;
+  --color-focus: #1634c3;
+  --color-accent-hover: #1f35ab;
+  --color-accent-pressed: #162478;
+  --color-selected: #e6eafd;
+  --color-error: #a32a24;
+  --color-success: #305f43;
+  --color-media: #f8f8f5;
+  --color-control-outline: #73736c;
+
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --content-width: 82.5rem;
+  --ease-craft: cubic-bezier(0.2, 0.65, 0.25, 1);
+  --time-fast: 120ms;
+  --time-base: 160ms;
+}
+
+:root {
+  color-scheme: light;
+  --display-size: 2.75rem;
+  --body-size: 1rem;
+  --gutter: 1rem;
+  --grid-gap: 1rem;
+  --grid-cols: 4;
+  --section-space: 3.5rem;
+  --panel-pad: 1rem;
+  --header-height: 3.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --header-h: 3.5rem;
+  --line: 1px;
+  --focus-ring: 2px;
+  --min-target: 2.75rem;
+}
+
+@media (min-width: 37.5em) {
+  :root {
+    --gutter: 1.5rem;
+    --grid-cols: 6;
+    --section-space: 4rem;
+    --panel-pad: 1.25rem;
+    --header-height: 4rem;
+  }
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2rem;
+    --grid-gap: 1.25rem;
+    --grid-cols: 8;
+    --section-space: 4.5rem;
+    --panel-pad: 1.5rem;
+    --display-size: 4.25rem;
+    --body-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: 2.5rem;
+    --grid-gap: 1.5rem;
+    --grid-cols: 12;
+    --section-space: 5.5rem;
+    --header-height: 4.5rem;
+    --display-size: 5.625rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --gutter: 3rem;
+    --section-space: 6rem;
+    --panel-pad: 2rem;
+    --display-size: 7.25rem;
+    --body-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-fast: 0ms;
+    --time-base: 0ms;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-selected);
+  color: var(--color-text);
+}
+
+/* ------------------------------------------------------------------ *
+ * Layout primitives (§04, §05)
+ * ------------------------------------------------------------------ */
+.portfolio-container {
+  width: min(var(--content-width), calc(100% - var(--gutter) - var(--gutter)));
+  margin-inline: auto;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.section-space {
+  padding-block: var(--section-space);
+}
+
+/* ------------------------------------------------------------------ *
+ * Typography helpers (§03)
+ * ------------------------------------------------------------------ */
+.type-display,
+.type-page-title,
+.type-section-title,
+.type-project-title,
+.type-small-heading {
+  font-family: var(--font-display);
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.type-display {
+  font-size: var(--display-size);
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+}
+
+.type-page-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.type-section-title {
+  font-size: clamp(1.875rem, 1.5rem + 1.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.type-project-title {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.type-small-heading {
+  font-weight: 650;
+  font-size: 1.125rem;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.type-intro {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.48;
+}
+
+.type-body {
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+
+.type-body-small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 48em) {
+  .type-body-small {
+    font-size: 0.9375rem;
+  }
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+@media (min-width: 37.5em) {
+  .type-nav {
+    font-size: 0.9375rem;
+  }
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+
+@media (min-width: 37.5em) {
+  .type-label {
+    font-size: 0.8125rem;
+  }
+}
+
+.type-data {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 48em) {
+  .type-data {
+    font-size: 0.875rem;
+  }
+}
+
+.prose-body {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+
+.intro-clamp {
+  max-width: 52ch;
+}
+
+.ink-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+@media (hover: hover) {
+  .ink-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Header / skip link (§04 layering, §06)
+ * ------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: var(--line) solid var(--color-border);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100%;
+  z-index: 30;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: var(--space-3) var(--space-4);
+  border: var(--line) solid var(--color-border);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--min-target);
+  padding: 0 var(--space-3);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--color-text);
+    border-bottom-color: var(--color-border);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Mosaic field (§01, §08, §09)
+ * ------------------------------------------------------------------ */
+.mosaic-field {
+  position: relative;
+  background: var(--color-surface);
+  border: var(--line) solid var(--color-border);
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  min-height: 210px;
+  max-height: 520px;
+}
+
+@media (min-width: 48em) {
+  .mosaic-field {
+    aspect-ratio: 16 / 6;
+  }
+}
+
+.mosaic-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------ *
+ * Project row (§06)
+ * ------------------------------------------------------------------ */
+.project-row {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--panel-pad);
+  border-top: var(--line) solid var(--color-border);
+}
+
+@media (min-width: 48em) {
+  .project-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+}
+
+.project-row__title {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .project-row__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Media frame (§06, §07)
+ * ------------------------------------------------------------------ */
+.media-frame {
+  background: var(--color-media);
+  border: var(--line) solid var(--color-border);
+  overflow: hidden;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media-frame--cover img {
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------------ *
+ * Craft selector (§08, §09) — tablist pattern
+ * ------------------------------------------------------------------ */
+.craft-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--min-target);
+  padding: var(--space-4);
+  text-align: left;
+  background: transparent;
+  border: var(--line) solid var(--color-border);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--time-fast) var(--ease-craft),
+    color var(--time-fast) var(--ease-craft);
+}
+
+@media (hover: hover) {
+  .craft-option:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+}
+
+.craft-option[aria-selected="true"] {
+  background: var(--color-selected);
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.craft-option__index {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.craft-option[aria-selected="true"] .craft-option__index,
+.craft-option[aria-selected="true"] .craft-option__name {
+  color: var(--color-accent);
+}
+
+.craft-panel[hidden] {
+  display: none;
+}
+
+.craft-media {
+  animation: craft-fade var(--time-base) var(--ease-craft) both;
+}
+
+@keyframes craft-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-media {
+    animation: none;
+  }
+}
+
+/* Anchor offset for the sticky header (§04) */
+[data-anchor] {
+  scroll-margin-block-start: calc(var(--header-height) + 16px);
+}

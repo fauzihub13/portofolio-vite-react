@@ -1,12 +1,5 @@
-import App from "../../App";
 import ProjectContent from "../components/ProjectContent";
 
-function Project() {
-  return (
-    <App>
-      <ProjectContent/>
-    </App>
-  );
+export default function Project() {
+  return <ProjectContent />;
 }
-
-export default Project;
