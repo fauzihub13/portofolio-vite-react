@@ -1,4 +1,5 @@
 import { motion as Motion } from "motion/react";
+import SpotlightCard from "./SpotlightCard";
 import TechIcon from "./TechIcon";
 
 export default function ProjectCard({
@@ -23,23 +24,25 @@ export default function ProjectCard({
       }}
       className={spanClass}
     >
-      <button
+      <SpotlightCard
+        as="button"
         type="button"
+        data-cursor="INSPECT"
         onClick={onSelect}
         className="group os-card w-full h-full text-left overflow-hidden cursor-pointer transition-colors hover:border-[#34e3a0]/70 hover:bg-[#161616] flex flex-col"
       >
-        <figure className="relative overflow-hidden bg-[#161616] border-b border-[#262b33] h-52 sm:h-56 w-full shrink-0">
+        <figure className="relative z-10 overflow-hidden bg-[#161616] border-b border-[#262b33] h-52 sm:h-56 w-full shrink-0">
           <img
             src={`/images/projects/${project.thumbnail}`}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
           <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#121212]/90 border border-[#374151] type-label-sm text-[#ededed]">
             {layerNumber} / {project.slug}
           </span>
         </figure>
 
-        <div className="p-5 flex flex-col justify-between gap-4 flex-1">
+        <div className="relative z-10 p-5 flex flex-col justify-between gap-4 flex-1">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="type-overline text-[#8a8a8a]">
@@ -69,12 +72,12 @@ export default function ProjectCard({
               ))}
             </div>
 
-            <span className="type-label-sm text-[#8a8a8a] group-hover:text-[#ededed] shrink-0 transition-colors">
+            <span className="type-label-sm text-[#8a8a8a] group-hover:text-[#34e3a0] shrink-0 transition-colors">
               INSPECT
             </span>
           </div>
         </div>
-      </button>
+      </SpotlightCard>
     </Motion.article>
   );
 }

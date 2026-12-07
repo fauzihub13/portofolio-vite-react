@@ -129,8 +129,10 @@
   text-transform: uppercase;
 }
 
-/* OpenScale component tokens from DESIGN.md */
-.os-btn-primary {
+/* OpenScale sharp corner-bracketed CTA buttons */
+.os-btn-primary,
+.os-btn-secondary {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -138,7 +140,6 @@
   min-height: 44px;
   padding: 12px 20px;
   border-radius: 0px;
-  background-color: var(--color-os-surface);
   color: var(--color-os-on-surface);
   border: 1px solid var(--color-os-border);
   font-family: var(--font-sans);
@@ -147,6 +148,10 @@
   line-height: 1.25;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.os-btn-primary {
+  background-color: var(--color-os-surface);
 }
 
 .os-btn-primary:hover {
@@ -156,27 +161,51 @@
 }
 
 .os-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 12px 20px;
-  border-radius: 0px;
   background-color: transparent;
-  color: var(--color-os-on-surface);
-  border: 1px solid var(--color-os-border);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.25;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .os-btn-secondary:hover {
   background-color: var(--color-os-surface);
   border-color: var(--color-os-primary);
+}
+
+/* Signature OpenScale corner ticks on primary & secondary buttons */
+.os-btn-primary::before,
+.os-btn-primary::after,
+.os-btn-secondary::before,
+.os-btn-secondary::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.os-btn-primary::before,
+.os-btn-secondary::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--color-os-primary);
+  border-left: 1.5px solid var(--color-os-primary);
+}
+
+.os-btn-primary::after,
+.os-btn-secondary::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1.5px solid var(--color-os-primary);
+  border-bottom: 1.5px solid var(--color-os-primary);
+}
+
+.os-btn-primary:hover::before,
+.os-btn-primary:hover::after {
+  border-color: var(--color-os-secondary);
+}
+
+.os-btn-secondary:hover::before,
+.os-btn-secondary:hover::after {
+  border-color: var(--color-os-secondary);
 }
 
 @media (min-width: 768px) {
@@ -198,6 +227,42 @@
   color: var(--color-os-on-surface);
   border: 1px solid var(--color-os-border);
   border-radius: 8px;
+}
+
+/* Cursor-reactive card surface spotlight */
+.os-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.os-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--spot-x, -200px) var(--spot-y, -200px),
+    rgba(52, 227, 160, 0.11),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+  z-index: 1;
+}
+
+.os-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Architectural 45-degree technical hatching (echoes openscale.so) */
+.os-hatch-45 {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(237, 237, 237, 0.032) 0px,
+    rgba(237, 237, 237, 0.032) 1px,
+    transparent 1px,
+    transparent 9px
+  );
 }
 
 .os-chip {
@@ -229,14 +294,20 @@
   letter-spacing: 0.08em;
 }
 
-/* Single restrained atmospheric mint radial bloom per DESIGN.md & Antislop R-13 */
+/* Atmospheric top corner mint + subtle spectral bloom (echoes openscale.so) */
 .os-ambient-stage {
-  background: radial-gradient(
-    65% 420px at 50% -80px,
-    rgba(52, 227, 160, 0.08) 0%,
-    rgba(52, 227, 160, 0.02) 45%,
-    rgba(18, 18, 18, 0) 75%
-  );
+  background:
+    radial-gradient(
+      520px 320px at 88% 4%,
+      rgba(52, 227, 160, 0.09) 0%,
+      rgba(255, 198, 92, 0.035) 38%,
+      rgba(18, 18, 18, 0) 72%
+    ),
+    radial-gradient(
+      460px 280px at 14% 2%,
+      rgba(52, 227, 160, 0.06) 0%,
+      rgba(18, 18, 18, 0) 70%
+    );
 }
 
 /* Subtle custom scrollbar for modal */
@@ -256,5 +327,8 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .os-spotlight-card::before {
+    display: none;
   }
 }

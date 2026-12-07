@@ -21,7 +21,6 @@ export default function FileLayerStage() {
     (file) => file.path === activeFile.path
   );
 
-  // Order background layers so the next logical files stack behind the active front layer
   const backgroundLayers = RUNTIME_FILES.filter(
     (file) => file.path !== activeFile.path
   );
@@ -33,7 +32,7 @@ export default function FileLayerStage() {
   const nextFile = RUNTIME_FILES[(activeIndex + 1) % RUNTIME_FILES.length];
 
   return (
-    <div className="relative flex flex-col">
+    <div className="relative flex flex-col [perspective:1200px]">
       {/* Recessed stacked background file layers (clickable to pull forward) */}
       <div
         className="flex flex-col items-center select-none"
@@ -49,15 +48,16 @@ export default function FileLayerStage() {
                 key={file.id}
                 type="button"
                 layout
+                data-cursor="MOUNT"
                 onClick={() => navigate(file.path)}
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -5 }}
                 whileTap={{ y: -1 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className={[
-                  "group relative flex items-center justify-between text-left border border-b-0 rounded-t-[8px] px-4 sm:px-5 pt-2.5 pb-4 -mb-2.5 cursor-pointer transition-colors",
+                  "group relative flex items-center justify-between text-left border border-b-0 rounded-t-[8px] px-4 sm:px-5 pt-2.5 pb-4 -mb-2.5 cursor-pointer transition-colors os-hatch-45",
                   isBackmost
                     ? "w-[92%] z-0 bg-[#141414] border-[#262b33] hover:border-[#374151] hover:bg-[#171717]"
-                    : "w-[96%] z-10 bg-[#171717] border-[#2f3744] hover:border-[#34e3a0]/60 hover:bg-[#1a1a1a]",
+                    : "w-[96%] z-10 bg-[#171717] border-[#2f3744] hover:border-[#34e3a0]/70 hover:bg-[#1a1a1a]",
                 ].join(" ")}
                 aria-label={`Mount ${file.fileName} (${file.label})`}
               >
@@ -82,11 +82,11 @@ export default function FileLayerStage() {
         <AnimatePresence mode="wait" initial={false}>
           <Motion.section
             key={activeFile.path}
-            initial={{ opacity: 0, y: 20, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="os-surface-panel overflow-hidden"
+            initial={{ opacity: 0, y: 24, scale: 0.98, rotateX: 1.5 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+            exit={{ opacity: 0, y: -14, scale: 0.975, rotateX: -1 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative os-surface-panel overflow-hidden"
             aria-label={`${activeFile.label} layer`}
           >
             {/* Active file chrome bar */}
@@ -116,8 +116,9 @@ export default function FileLayerStage() {
 
                 <button
                   type="button"
+                  data-cursor="STEP"
                   onClick={() => navigate(prevFile.path)}
-                  className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] px-2 border border-[#374151] bg-[#121212] text-[#8a8a8a] hover:text-[#ededed] hover:border-[#ededed] transition-colors type-label-sm cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] px-2 border border-[#374151] bg-[#121212] text-[#8a8a8a] hover:text-[#ededed] hover:border-[#34e3a0] transition-colors type-label-sm cursor-pointer"
                   aria-label={`Previous layer: ${prevFile.label}`}
                   title={`Previous: ${prevFile.fileName}`}
                 >
@@ -125,8 +126,9 @@ export default function FileLayerStage() {
                 </button>
                 <button
                   type="button"
+                  data-cursor="STEP"
                   onClick={() => navigate(nextFile.path)}
-                  className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] px-2 border border-[#374151] bg-[#121212] text-[#8a8a8a] hover:text-[#ededed] hover:border-[#ededed] transition-colors type-label-sm cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] px-2 border border-[#374151] bg-[#121212] text-[#8a8a8a] hover:text-[#ededed] hover:border-[#34e3a0] transition-colors type-label-sm cursor-pointer"
                   aria-label={`Next layer: ${nextFile.label}`}
                   title={`Next: ${nextFile.fileName}`}
                 >

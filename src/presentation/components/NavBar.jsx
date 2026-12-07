@@ -1,8 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
+import runtimeSignalAnimation from "../../assets/lottie/runtime-signal.json";
 import {
   getRuntimeFileByPath,
   RUNTIME_FILES,
 } from "../config/runtimeFiles";
+import LottiePlayer from "./LottiePlayer";
 import NavBarItem from "./NavBarItem";
 
 export default function NavBar() {
@@ -12,14 +14,16 @@ export default function NavBar() {
   return (
     <header className="sticky top-0 z-30 w-full border-b border-[#374151] bg-[#121212]/95">
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Runtime identity breadcrumb */}
+        {/* Runtime identity breadcrumb with live Lottie radar node */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 min-w-0 py-2 text-[#ededed] hover:text-[#34e3a0] transition-colors"
+          data-cursor="HOME"
+          className="inline-flex items-center gap-2 min-w-0 py-2 text-[#ededed] hover:text-[#34e3a0] transition-colors"
         >
-          <span
-            className="h-2 w-2 rounded-full bg-[#34e3a0] shrink-0"
-            aria-hidden="true"
+          <LottiePlayer
+            animationData={runtimeSignalAnimation}
+            className="w-6 h-6 shrink-0"
+            ariaLabel="Runtime active signal"
           />
           <span className="type-label-sm text-[#ededed] tracking-[0.06em] shrink-0">
             <span className="sm:hidden">fauzi</span>

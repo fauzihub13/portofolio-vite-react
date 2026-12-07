@@ -12,14 +12,15 @@ export default function ProfileButton({
       rel={isExternal ? "noopener noreferrer" : undefined}
       aria-label={label}
       title={label}
-      className="group flex flex-col items-center justify-center gap-1.5 min-h-[48px] px-2 py-2.5 bg-[#121212] border border-[#374151] rounded-none hover:border-[#ededed] hover:bg-[#202020] transition-colors"
+      data-cursor="OPEN"
+      className="group flex flex-col items-center justify-center gap-1.5 min-h-[48px] px-2 py-2.5 bg-[#121212] border border-[#374151] rounded-none hover:border-[#34e3a0]/80 hover:bg-[#202020] transition-colors"
     >
       <img
         src={imagePath}
         alt=""
         aria-hidden="true"
         className={[
-          "w-4 h-4 object-contain transition-transform duration-150 group-hover:scale-105",
+          "w-4 h-4 object-contain transition-transform duration-150 group-hover:scale-110",
           invertOnDark ? "invert opacity-90" : "",
         ].join(" ")}
         loading="lazy"

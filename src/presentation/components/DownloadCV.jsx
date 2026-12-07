@@ -6,6 +6,7 @@ export default function DownloadCV() {
       href={cvUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-cursor="PDF"
       className="os-btn-primary w-full justify-between"
     >
       <span>Curriculum Vitae</span>

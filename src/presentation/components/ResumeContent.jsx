@@ -104,9 +104,15 @@ export default function ResumeContent() {
       <section aria-labelledby="education-heading" className="flex flex-col gap-5">
         <div className="pb-4 border-b border-[#374151] flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="type-overline text-[#34e3a0] block mb-2">
-              ACADEMIC RECORD
-            </span>
+            <div className="flex items-center gap-2 type-overline mb-2">
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+              <span className="text-[#34e3a0]">ACADEMIC RECORD</span>
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+            </div>
             <h1 id="education-heading" className="type-headline-lg text-[#ededed]">
               Education
             </h1>
@@ -134,9 +140,15 @@ export default function ResumeContent() {
       >
         <div className="pb-4 border-b border-[#374151] flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="type-overline text-[#8a8a8a] block mb-2">
-              EXECUTION HISTORY
-            </span>
+            <div className="flex items-center gap-2 type-overline mb-2">
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+              <span className="text-[#8a8a8a]">EXECUTION HISTORY</span>
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+            </div>
             <h2
               id="experience-heading"
               className="type-headline-lg text-[#ededed]"
@@ -147,6 +159,7 @@ export default function ResumeContent() {
 
           <button
             type="button"
+            data-cursor="TOGGLE"
             onClick={handleToggleAll}
             className="os-btn-secondary type-label-sm px-4 py-2"
           >

@@ -195,9 +195,15 @@ export default function ProjectContent() {
       <div className="flex flex-col gap-5 pb-6 border-b border-[#374151]">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="type-overline text-[#34e3a0] block mb-2">
-              ARCHIVE / BUILDS
-            </span>
+            <div className="flex items-center gap-2 type-overline mb-2">
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+              <span className="text-[#34e3a0]">ARCHIVE / BUILDS</span>
+              <span className="text-[#8a8a8a]" aria-hidden="true">
+                {"//"}
+              </span>
+            </div>
             <h1 className="type-headline-lg text-[#ededed]">Projects</h1>
           </div>
           <span className="type-label-sm text-[#8a8a8a]">
@@ -218,6 +224,7 @@ export default function ProjectContent() {
               <button
                 key={filter}
                 type="button"
+                data-cursor="FILTER"
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={isActive}
                 className={[
