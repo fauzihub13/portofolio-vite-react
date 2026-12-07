@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/*
+  Build Atlas — design tokens.
+  Values follow design/05-build-atlas.design.md section 02–04.
+  Tokens are exposed both as CSS custom properties (for raw CSS) and as
+  Tailwind v4 theme entries (so utilities like `bg-bg`, `text-accent`,
+  `font-display` are generated).
+*/
+@theme {
+  --color-bg: #f3f0e5;
+  --color-surface: #fffcf2;
+  --color-surface-raised: #e6e2d3;
+  --color-text: #142929;
+  --color-text-muted: #49615d;
+  --color-border: #718982;
+  --color-accent: #9e2a24;
+  --color-on-accent: #fffcf2;
+  --color-focus: #9e2a24;
+  --color-accent-hover: #84211d;
+  --color-accent-pressed: #701a17;
+  --color-selected: #eeddd4;
+  --color-error: #8f2822;
+  --color-success: #2e624c;
+  --color-media: #ece8d8;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-control: 2px;
+  --radius-panel: 3px;
+  --radius-media: 6px;
+}
+
+:root {
+  color-scheme: light;
+
+  --content-width: 80rem;
+  --gutter: 1rem;
+  --grid-gap: 1rem;
+  --grid-cols: 4;
+  --section-space: 3.5rem;
+  --panel-pad: 1rem;
+  --header-height: 3.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --line: 1px;
+  --focus-ring: 2px;
+
+  --time-fast: 120ms;
+  --time-base: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+@media (min-width: 37.5em) {
+  :root {
+    --gutter: 1.5rem;
+    --grid-cols: 6;
+    --section-space: 4rem;
+    --panel-pad: 1.25rem;
+    --header-height: 4rem;
+  }
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2rem;
+    --grid-gap: 1.25rem;
+    --grid-cols: 8;
+    --section-space: 4.5rem;
+    --panel-pad: 1.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --gutter: 2.5rem;
+    --grid-gap: 1.5rem;
+    --grid-cols: 12;
+    --section-space: 5.5rem;
+    --header-height: 4.5rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --gutter: 3rem;
+    --section-space: 6rem;
+    --panel-pad: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-fast: 0ms;
+    --time-base: 0ms;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Anchor targets clear a sticky header. */
+[id] {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+
+/* ---- Layout primitives ---- */
+
+.atlas-container {
+  width: min(var(--content-width), calc(100% - var(--gutter) - var(--gutter)));
+  margin-inline: auto;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* ---- Typographic helpers ---- */
+
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 720;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-size: 2.75rem;
+  text-wrap: balance;
+}
+
+.type-page-title {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-size: 2.25rem;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-section-title {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-size: 1.875rem;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-project-title {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-size: 1.5rem;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.type-small-heading {
+  font-family: var(--font-body);
+  font-weight: 650;
+  font-size: 1.125rem;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.type-intro {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.48;
+  max-width: 52ch;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.type-body-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-weight: 650;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+}
+
+.type-data {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 48em) {
+  .type-display {
+    font-size: 3.75rem;
+  }
+  .type-page-title {
+    font-size: 3rem;
+  }
+  .type-section-title {
+    font-size: 2.25rem;
+  }
+  .type-project-title {
+    font-size: 1.75rem;
+  }
+  .type-intro {
+    font-size: 1.1875rem;
+  }
+  .type-body {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .type-display {
+    font-size: 5rem;
+  }
+  .type-page-title {
+    font-size: 3.5rem;
+  }
+  .type-section-title {
+    font-size: 2.625rem;
+  }
+  .type-project-title {
+    font-size: 2rem;
+  }
+  .type-intro {
+    font-size: 1.25rem;
+  }
+  .type-small-heading {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 80em) {
+  .type-display {
+    font-size: 6rem;
+  }
+  .type-page-title {
+    font-size: 4.5rem;
+  }
+  .type-section-title {
+    font-size: 3rem;
+  }
+  .type-project-title {
+    font-size: 2.25rem;
+  }
+  .type-intro {
+    font-size: 1.3125rem;
+  }
+  .type-body {
+    font-size: 1.125rem;
+  }
+}

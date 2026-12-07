@@ -1,98 +1,124 @@
-import ResumeCard from "./ResumeCard";
+import { contactLinks, profile } from "../../data/projects";
+import { education, experience, skillGroups } from "../../data/resume";
+import Button from "./ui/Button";
+import SectionHeading from "./ui/SectionHeading";
+import TechTag from "./ui/TechTag";
 
-export default function ResumeContent() {
-  const educations = [
-    {
-      logo: "IPB.png",
-      company: "IPB University",
-      role: "Software Engineering Technology ",
-      period: "2022 - 2026",
-      details: [],
-    },
-  ];
-
-  const experiences = [
-    {
-      logo: "experiences/telkomsat.png",
-      company: "PT Telkom Satelit Indonesia",
-      role: "Mobile Developer Internship",
-      period: "Jul 2025 - Dec 2025",
-      details: [
-        "Developing new modules for the Flutter application using Riverpod and Clean Architecture",
-        "Building satellite internet service activation features with optimal user flow",
-        "Implementing device monitoring features to display the status and performance of satellite devices",
-        "Integrating billing features to display user bills and payment history",
-        "Building satellite internet quota top-up features through REST API integration",
-      ],
-    },
-    {
-      logo: "experiences/kbi.png",
-      company: "PT Kita Bantu Indonesia",
-      role: "Mobile Developer Internship",
-      period: "Feb 2025 - Jun 2025",
-      details: [
-        "Implementing UI designs into Flutter components based on Figma mockups",
-        "Converting design assets into modular and reusable widgets for job search portal pages",
-        "Collaborating with the design and backend teams to ensure user flow suitability and component consistency",
-        "Debugging and refining the display to ensure responsive UI performance across various devices",
-      ],
-    },
-    {
-      logo: "experiences/hugo_studio.png",
-      company: "Hugo Studio",
-      role: "Mobile Developer Internship",
-      period: "Feb 2025 - May 2025",
-      details: [
-        "Developed Lumbung Data Mobile application using Flutter to digitalize village letter services",
-        "Implemented GetX for state management to ensure responsive user flows",
-        "Integrated REST API to streamline the process of letter submission and tracking",
-        "Designed a status-tracking feature to enhance service transparency",
-        "Completed the project from design slicing to final build within 1.5 months and delivered on time",
-      ],
-    },
-    {
-      logo: "experiences/elite_home.png",
-      company: "Elite Home Creations",
-      role: "Web Developer Internship",
-      period: "July 2024 - Sep 2024",
-      details: [
-        "Build a hotel company profile website with Laravel, featuring dynamic room pages, details of each room, and article pages",
-        "Build an admin dashboard with Laravel Filament for flexible and dynamic content management",
-        "Create APIs to display room and article data to support effective data integration",
-        "Implemented Laravel with MVC approach to create a modular and user-friendly system",
-      ],
-    },
-    {
-      logo: "experiences/moku.png",
-      company: "PT Moku Ferment House",
-      role: "Web Developer Internship",
-      period: "Mar 2024 - Jun 2024",
-      details: [
-        "Design intuitive UI/UX with a focus on ease of navigation and user experience",
-        "Developed custom elements in WordPress using Elementor, and added HTML, CSS, and JavaScript code for custom pages",
-        "Created a kombucha calculator for automatic calculation of ingredients based on milliliter amount input",
-        "Built a responsive website with call-to-actions designed to drive user conversions",
-      ],
-    },
-  ];
-
+function TimelineRow({ entry, isLast }) {
   return (
-    <div className="border border-neutral-100 rounded-2xl p-4">
-      <h1 className="text-2xl font-semibold mb-2">EDUCATION 🎓</h1>
-      {educations.map((education, index) => (
-        <ResumeCard experience={education} index={index} key={index} />
-      ))}
-
-      {/* <div className="h-10"></div> */}
-
-      <div className="h-10"></div>
-      <h1 className="text-2xl font-semibold mb-2">EXPERIENCE 💻</h1>
-
-      <div className="grid grid-cols-1 gap-4">
-        {experiences.map((experience, index) => (
-          <ResumeCard experience={experience} index={index} key={index} />
-        ))}
+    <li
+      className={`grid gap-2 py-6 md:grid-cols-12 ${
+        isLast ? "" : "border-b border-border"
+      }`}
+    >
+      <div className="flex items-start gap-3 md:col-span-4">
+        <img
+          src={entry.logo}
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-border object-contain"
+        />
+        <div>
+          <p className="type-small-heading m-0">{entry.organisation}</p>
+          <p className="type-body-small mt-1 mb-0 text-text-muted">
+            {entry.role}
+          </p>
+          <p className="type-label mt-1 mb-0 text-text-muted">{entry.period}</p>
+        </div>
       </div>
+
+      {entry.details.length > 0 && (
+        <div className="md:col-span-8">
+          <ul className="type-body-small m-0 list-disc pl-5 text-text-muted">
+            {entry.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  );
+}
+
+/*
+  Résumé (design guide section 10, route /resume):
+  name, role, contact, and CV above the experience; then education and skills.
+*/
+export default function ResumeContent() {
+  return (
+    <div className="atlas-container pt-10">
+      <header className="max-w-[68ch]">
+        <p className="type-label m-0 uppercase tracking-[0.08em] text-accent">
+          Résumé
+        </p>
+        <h1 className="type-page-title mt-3 mb-0">{profile.name}</h1>
+        <p className="type-intro mt-4 mb-0 text-text-muted">
+          {profile.role}. Based in {profile.location}.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button href={profile.cv} external>
+            View CV
+          </Button>
+          {contactLinks.map((link) => (
+            <Button
+              key={link.label}
+              href={link.href}
+              external={link.external}
+              variant="secondary"
+            >
+              {link.label}
+            </Button>
+          ))}
+        </div>
+      </header>
+
+      <section aria-labelledby="experience-heading" className="mt-10">
+        <SectionHeading id="experience-heading" title="Experience" />
+        <ul className="m-0 mt-4 list-none p-0">
+          {experience.map((entry, index) => (
+            <TimelineRow
+              key={entry.organisation + entry.period}
+              entry={entry}
+              isLast={index === experience.length - 1}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-heading" className="mt-10">
+        <SectionHeading id="education-heading" title="Education" />
+        <ul className="m-0 mt-4 list-none p-0">
+          {education.map((entry, index) => (
+            <TimelineRow
+              key={entry.organisation}
+              entry={entry}
+              isLast={index === education.length - 1}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills-heading" className="mt-10">
+        <SectionHeading id="skills-heading" title="Skills" />
+        <div className="mt-4 grid gap-6 md:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <p className="type-small-heading m-0">{group.title}</p>
+              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    <TechTag label={item.label} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,7 +1,31 @@
+/*
+  App-level styles that are awkward as Tailwind utilities.
+  Design tokens and base typography live in index.css.
+*/
 
-@import "tailwindcss";
-@plugin "daisyui";
+/* Atlas map field: green line map with index-ink routes (section 08). */
+.atlas-field {
+  stroke: #43716b;
+  stroke-opacity: 0.25;
+  fill: none;
+}
 
-@theme {
-    --font-poppins: Poppins, sans-serif;
+/* Marker routing motion — resolved immediately under reduced motion. */
+.atlas-marker {
+  transition:
+    transform var(--time-base) var(--ease-out),
+    fill var(--time-fast) var(--ease-out);
+}
+
+/* Inspection sheet media crossfade (180 ms, section 09). */
+.atlas-media {
+  transition: opacity var(--time-base) var(--ease-out);
+}
+
+/* A single link-bearing project row lifts its title underline on hover. */
+@media (hover: hover) {
+  .project-row:hover .project-row-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
