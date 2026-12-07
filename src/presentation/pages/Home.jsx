@@ -1,12 +1,7 @@
-import App from "../../App";
 import HomeContent from "../components/HomeContent";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
-function Home() {
-  return (
-    <App>
-      <HomeContent />
-    </App>
-  );
+export default function Home() {
+  useDocumentTitle("Fauzi Adi Saputra — Flutter & Mobile App Developer");
+  return <HomeContent />;
 }
-
-export default Home;

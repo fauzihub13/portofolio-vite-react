@@ -1,12 +1,7 @@
-import App from "../../App";
 import ResumeContent from "../components/ResumeContent";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
-function Resume() {
-  return (
-    <App>
-      <ResumeContent />
-    </App>
-  );
+export default function Resume() {
+  useDocumentTitle("Résumé — Fauzi Adi Saputra");
+  return <ResumeContent />;
 }
-
-export default Resume;

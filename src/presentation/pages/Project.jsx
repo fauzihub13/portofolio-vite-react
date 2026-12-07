@@ -1,12 +1,7 @@
-import App from "../../App";
 import ProjectContent from "../components/ProjectContent";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
-function Project() {
-  return (
-    <App>
-      <ProjectContent/>
-    </App>
-  );
+export default function Project() {
+  useDocumentTitle("Work — Fauzi Adi Saputra");
+  return <ProjectContent />;
 }
-
-export default Project;
